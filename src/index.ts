@@ -1,47 +1,69 @@
-import { Elysia, t } from "elysia";
-import { swagger } from "@elysiajs/swagger";
+import { OpenAPIHono, createRoute, z } from "@hono/zod-openapi";
+import { swaggerUI } from "@hono/swagger-ui";
 import { ClientTransaction, fetchXDocument } from "x-client-transaction-id";
 
 const document = await fetchXDocument();
 const transaction = await ClientTransaction.create(document);
 
-const app = new Elysia();
-app.use(swagger());
+const app = new OpenAPIHono();
 
-app.get(
-  "x-client-transaction-id",
-  async (context) => {
-    const {
-      query: { method, pathname },
-    } = context;
-    const xClientTransactionId = await transaction.generateTransactionId(
-      method,
-      pathname
-    );
-    return {
-      "x-client-transaction-id": xClientTransactionId,
-    };
-  },
-  {
-    query: t.Object({
-      method: t.String({
+const transactionIdRoute = createRoute({
+  method: "get",
+  path: "/x-client-transaction-id",
+  request: {
+    query: z.object({
+      method: z.string().openapi({
         examples: ["GET", "POST"],
       }),
-      pathname: t.String({
+      pathname: z.string().openapi({
         examples: [
           "/graphql/HeWHY26ItCfUmm1e6ITjeA/UserTweets",
           "/graphql/1VOOyvKkiI3FMmkeDNxM9A/UserByScreenName",
         ],
       }),
     }),
-    response: t.Object({
-      "x-client-transaction-id": t.String(),
-    }),
-  }
-);
+  },
+  responses: {
+    200: {
+      description: "Generated transaction ID",
+      content: {
+        "application/json": {
+          schema: z.object({
+            "x-client-transaction-id": z.string(),
+          }),
+        },
+      },
+    },
+  },
+});
 
-app.listen(3000);
+app.openapi(transactionIdRoute, async (c) => {
+  const { method, pathname } = c.req.valid("query");
+  const xClientTransactionId = await transaction.generateTransactionId(
+    method,
+    pathname
+  );
+  return c.json(
+    {
+      "x-client-transaction-id": xClientTransactionId,
+    },
+    200
+  );
+});
 
-console.log(
-  `🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`
-);
+app.doc("/doc", {
+  openapi: "3.0.0",
+  info: {
+    version: "1.0.0",
+    title: "X-Client-Transaction-ID Server",
+  },
+});
+
+app.get("/swagger", swaggerUI({ url: "/doc" }));
+
+export default {
+  port: 3000,
+  fetch: app.fetch,
+};
+
+console.log(`🦊 Hono is running at http://localhost:3000`);

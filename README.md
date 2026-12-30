@@ -1,11 +1,11 @@
 # X-Client-Transaction-ID Server
 
-A simple API server built with Elysia and Bun runtime that generates transaction IDs for client requests. This service provides a single endpoint that returns a unique transaction ID based on HTTP method and pathname parameters.
+A simple API server built with Hono and Bun runtime that generates transaction IDs for client requests. This service provides a single endpoint that returns a unique transaction ID based on HTTP method and pathname parameters.
 
 ## Features
 
 - Generates unique transaction IDs for client requests
-- Built with Elysia framework and Bun runtime
+- Built with Hono framework and Bun runtime
 - Includes Swagger documentation for API exploration
 
 ## Prerequisites
