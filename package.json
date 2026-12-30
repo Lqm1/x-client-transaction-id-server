@@ -7,8 +7,9 @@
     "dev": "bun run --watch src/index.ts"
   },
   "dependencies": {
-    "@elysiajs/swagger": "^1.2.2",
-    "elysia": "latest",
+    "@hono/swagger-ui": "^0.6.6",
+    "@hono/zod-openapi": "^1.7.3",
+    "hono": "^5.0.7",
     "x-client-transaction-id": "^0.3.3"
   },
   "devDependencies": {
