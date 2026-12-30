@@ -1,11 +1,14 @@
 import { OpenAPIHono, createRoute, z } from "@hono/zod-openapi";
 import { swaggerUI } from "@hono/swagger-ui";
+import { logger } from "hono/logger";
 import { ClientTransaction, fetchXDocument } from "x-client-transaction-id";
 
 const document = await fetchXDocument();
 const transaction = await ClientTransaction.create(document);
 
 const app = new OpenAPIHono();
+
+app.use(logger());
 
 const transactionIdRoute = createRoute({
   method: "get",
