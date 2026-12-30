@@ -1,8 +1,8 @@
 import { Elysia, t } from "elysia";
 import { swagger } from "@elysiajs/swagger";
-import { ClientTransaction, handleXMigration } from "x-client-transaction-id";
+import { ClientTransaction, fetchXDocument } from "x-client-transaction-id";
 
-const document = await handleXMigration();
+const document = await fetchXDocument();
 const transaction = await ClientTransaction.create(document);
 
 const app = new Elysia();
