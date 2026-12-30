@@ -65,5 +65,3 @@ export default {
   port: 3000,
   fetch: app.fetch,
 };
-
-console.log(`🦊 Hono is running at http://localhost:3000`);
