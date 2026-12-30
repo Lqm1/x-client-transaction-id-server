@@ -1,60 +1,23 @@
 # X-Client-Transaction-ID Server
 
-A simple API server built with Hono and Bun runtime that generates transaction IDs for client requests. This service provides a single endpoint that returns a unique transaction ID based on HTTP method and pathname parameters.
+A small API server that generates `x-client-transaction-id` values for a given HTTP method and pathname. Built with [Hono](https://hono.dev), it runs on [Bun](https://bun.sh), Docker, and Cloudflare Workers.
 
-## Features
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/Lqm1/x-client-transaction-id-server)
 
-- Generates unique transaction IDs for client requests
-- Built with Hono framework and Bun runtime
-- Includes Swagger documentation for API exploration
+## API
 
-## Prerequisites
+### `GET /x-client-transaction-id`
 
-- [Bun](https://bun.sh) installed on your system
+| Query parameter | Description  | Example                                            |
+| --------------- | ------------ | -------------------------------------------------- |
+| `method`        | HTTP method  | `GET`                                              |
+| `pathname`      | URL pathname | `/graphql/1VOOyvKkiI3FMmkeDNxM9A/UserByScreenName` |
 
-## Installation
-
-Clone this repository and install dependencies:
-
-```bash
-# Clone the repository
-git clone https://github.com/Lqm1/x-client-transaction-id-server.git
-cd x-client-transaction-id-server
-
-# Install dependencies
-bun install
-```
-
-## Development
-
-Start the development server with hot reloading:
+Both parameters are required.
 
 ```bash
-bun run dev
+curl "http://localhost:3000/x-client-transaction-id?method=GET&pathname=/graphql/1VOOyvKkiI3FMmkeDNxM9A/UserByScreenName"
 ```
-
-The server will be available at http://localhost:3000/
-
-## API Usage
-
-### Generate a Transaction ID
-
-```
-GET /x-client-transaction-id?method=METHOD&pathname=PATHNAME
-```
-
-#### Query Parameters
-
-- `method`: HTTP method (e.g., GET, POST)
-- `pathname`: URL pathname (e.g., /graphql/UserTweets)
-
-#### Example Request
-
-```
-GET /x-client-transaction-id?method=GET&pathname=/graphql/UserByScreenName
-```
-
-#### Example Response
 
 ```json
 {
@@ -62,37 +25,48 @@ GET /x-client-transaction-id?method=GET&pathname=/graphql/UserByScreenName
 }
 ```
 
-## API Documentation
+### API documentation
 
-Swagger documentation is available at http://localhost:3000/ui when the server is running.
+- `GET /ui`: Swagger UI
+- `GET /doc`: OpenAPI document
 
-## Docker Deployment
+## Deployment
 
-You can easily deploy this service using Docker with the pre-built image from GitHub Container Registry (ghcr.io).
+### Cloudflare Workers
 
-### Pull and Run the Docker Image
+Click the **Deploy to Cloudflare** button above. Cloudflare copies this repository to your GitHub or GitLab account and deploys it to Workers.
+
+The server caches the X page it reads for 5 minutes using the Cache API. Cloudflare documents this API as having no effect on `*.workers.dev`, so connect a [custom domain](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) if you want caching.
+
+### Docker
+
+Run the pre-built image from GitHub Container Registry:
 
 ```bash
-# Pull the latest image
-docker pull ghcr.io/lqm1/x-client-transaction-id-server:master
-
-# Run the container
 docker run -d --name x-client-transaction-id-server -p 3000:3000 ghcr.io/lqm1/x-client-transaction-id-server:master
 ```
 
-The server will be available at http://localhost:3000/
-
-### Build Your Own Docker Image
-
-Alternatively, you can build the Docker image yourself:
+Or build it yourself:
 
 ```bash
-# Build the Docker image
 docker build -t x-client-transaction-id-server .
-
-# Run the container
 docker run -d --name x-client-transaction-id-server -p 3000:3000 x-client-transaction-id-server
 ```
+
+The server will be available at http://localhost:3000.
+
+## Development
+
+Requires [Bun](https://bun.sh).
+
+```bash
+git clone https://github.com/Lqm1/x-client-transaction-id-server.git
+cd x-client-transaction-id-server
+bun install
+bun run dev
+```
+
+The server starts at http://localhost:3000 and restarts when files change.
 
 ## License
 

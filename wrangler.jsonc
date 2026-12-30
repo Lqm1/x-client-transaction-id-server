@@ -1,0 +1,5 @@
+{
+  "name": "x-client-transaction-id-server",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-17"
+}
