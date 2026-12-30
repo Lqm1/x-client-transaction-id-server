@@ -64,7 +64,7 @@ GET /x-client-transaction-id?method=GET&pathname=/graphql/UserByScreenName
 
 ## API Documentation
 
-Swagger documentation is available at http://localhost:3000/swagger when the server is running.
+Swagger documentation is available at http://localhost:3000/ui when the server is running.
 
 ## Docker Deployment
 

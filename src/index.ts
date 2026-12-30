@@ -59,7 +59,7 @@ app.doc("/doc", {
   },
 });
 
-app.get("/swagger", swaggerUI({ url: "/doc" }));
+app.get("/ui", swaggerUI({ url: "/doc" }));
 
 export default {
   port: 3000,
