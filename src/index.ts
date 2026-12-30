@@ -64,7 +64,4 @@ app.doc("/doc", {
 
 app.get("/ui", swaggerUI({ url: "/doc" }));
 
-export default {
-  port: 3000,
-  fetch: app.fetch,
-};
+export default app;
