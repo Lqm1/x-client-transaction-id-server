@@ -7,9 +7,11 @@
     "dev": "bun run --watch src/index.ts"
   },
   "dependencies": {
+    "@b9g/cache": "^0.2.2",
     "@hono/swagger-ui": "^0.6.6",
     "@hono/zod-openapi": "^1.7.3",
     "hono": "^5.0.7",
+    "linkedom": "^0.18.15",
     "x-client-transaction-id": "^0.3.3"
   },
   "devDependencies": {
