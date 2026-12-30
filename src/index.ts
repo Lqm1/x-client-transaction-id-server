@@ -1,10 +1,8 @@
 import { OpenAPIHono, createRoute, z } from "@hono/zod-openapi";
 import { swaggerUI } from "@hono/swagger-ui";
 import { logger } from "hono/logger";
-import { ClientTransaction, fetchXDocument } from "x-client-transaction-id";
-
-const document = await fetchXDocument();
-const transaction = await ClientTransaction.create(document);
+import { ClientTransaction } from "x-client-transaction-id";
+import { getXDocument } from "./x-document.js";
 
 const app = new OpenAPIHono();
 
@@ -42,6 +40,7 @@ const transactionIdRoute = createRoute({
 
 app.openapi(transactionIdRoute, async (c) => {
   const { method, pathname } = c.req.valid("query");
+  const transaction = await ClientTransaction.create(await getXDocument());
   const xClientTransactionId = await transaction.generateTransactionId(
     method,
     pathname

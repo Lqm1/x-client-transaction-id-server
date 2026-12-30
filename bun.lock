@@ -5,9 +5,11 @@
     "": {
       "name": "app",
       "dependencies": {
+        "@b9g/cache": "^0.2.2",
         "@hono/swagger-ui": "^0.6.6",
         "@hono/zod-openapi": "^1.7.3",
         "hono": "^5.0.7",
+        "linkedom": "^0.18.15",
         "x-client-transaction-id": "^0.3.3",
       },
       "devDependencies": {
@@ -17,6 +19,8 @@
   },
   "packages": {
     "@asteasolutions/zod-to-openapi": ["@asteasolutions/zod-to-openapi@9.3.0", "", { "dependencies": { "openapi3-ts": "^4.6.0" }, "peerDependencies": { "zod": "^4.0.0" } }, "sha512-QjzeCHSiA2BXFtm/bO0260E+Pq/TaeyAm/fHBcE+tmrvRDjTjcGx5mWr62AJk/LMmfVKA9IahjzDTplRpUWZFA=="],
+
+    "@b9g/cache": ["@b9g/cache@0.2.2", "", {}, "sha512-1hLFB/1dFRfQj+rSyt3VnzDpJ8QjVO5ssfABNSjknMw0dykAKUoMeFmafpuNQMPJI0QVZ2jA6IZWPTHlOEjcMQ=="],
 
     "@hono/swagger-ui": ["@hono/swagger-ui@0.6.6", "", { "peerDependencies": { "hono": ">=4.0.0" } }, "sha512-h3xL1TX89GbU0Vd2BxYR3v83vIpEjt5i6xERf1+fx0vuCPCl2PxLPHN48Y+bTY9m2Dy3xdgbID4ydQbnjUEzdw=="],
 
